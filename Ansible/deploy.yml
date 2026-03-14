@@ -1,0 +1,17 @@
+---
+- hosts: servers
+  become: yes
+  tasks:
+    - name: Copy app folder to server
+      copy:
+        src: ../app/
+        dest: /home/ec2-user/app
+        owner: ec2-user
+        group: ec2-user
+        mode: 0755
+
+    - name: Build Docker image
+      command: docker build -t myapp /home/ec2-user/app
+
+    - name: Run Docker container
+      command: docker run -d --name myapp -p 80:80 myapp
