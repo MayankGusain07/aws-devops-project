@@ -1,2 +1,10 @@
-*.zip
+# AWS CLI installer
+awscliv2.zip
+
+# Terraform local files — never commit these
 .terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfvars
+terraform.tfplan
